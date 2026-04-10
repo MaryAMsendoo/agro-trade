@@ -10,6 +10,7 @@ import { Modal } from "@/components/ui/Modal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { BENUE_LGAS } from "@/data/mockData";
 import { Plus, Warehouse } from "lucide-react";
+import type { StorageFacility } from "@/types";
 
 function genId() { return Math.random().toString(36).slice(2, 9); }
 
@@ -17,7 +18,6 @@ const featuresList = ["Pest control", "24hr security", "Loading dock", "Moisture
 
 export default function DashboardStorage() {
   const { user, storage } = useApp();
-  // Note: we'll use a local state add since AppContext doesn't have addStorage yet — easy to add
   const [facilities, setFacilities] = useState<StorageFacility[]>(storage.filter(s => s.ownerId === (user?.id ?? "demo-storage")));
   const [open, setOpen] = useState(false);
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>(["Pest control", "Security"]);
