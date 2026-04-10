@@ -10,6 +10,7 @@ import { Modal } from "@/components/ui/Modal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { BENUE_LGAS } from "@/data/mockData";
 import { Plus, Truck } from "lucide-react";
+import type { TransportListing } from "@/types";
 
 function genId() { return Math.random().toString(36).slice(2, 9); }
 
