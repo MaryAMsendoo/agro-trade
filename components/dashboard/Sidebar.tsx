@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Wheat, LayoutDashboard, Radio, ShoppingBasket,
+  LayoutDashboard, Radio, ShoppingBasket,
   BarChart3, Truck, Warehouse, LogOut, X, ChevronRight,
   Tractor, Users, Store, SquarePercent, MapPin,
   type LucideIcon,
@@ -20,12 +20,12 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { href: "/dashboard/overview",  label: "Overview",        icon: LayoutDashboard },
-  { href: "/dashboard/harvests",  label: "My Harvests",     icon: Radio,           roles: ["farmer"] },
-  { href: "/dashboard/listings",  label: "My Listings",     icon: ShoppingBasket,  roles: ["farmer"] },
-  { href: "/dashboard/transport", label: "My Trucks",       icon: Truck,           roles: ["transporter"] },
-  { href: "/dashboard/storage",   label: "My Storage",      icon: Warehouse,       roles: ["storage_owner"] },
-  { href: "/dashboard/prices",    label: "Submit Prices",   icon: BarChart3,       roles: ["agent"] },
+  { href: "/dashboard/overview",  label: "Overview",      icon: LayoutDashboard },
+  { href: "/dashboard/harvests",  label: "My Harvests",   icon: Radio,           roles: ["farmer"] },
+  { href: "/dashboard/listings",  label: "My Listings",   icon: ShoppingBasket,  roles: ["farmer"] },
+  { href: "/dashboard/transport", label: "My Trucks",     icon: Truck,           roles: ["transporter"] },
+  { href: "/dashboard/storage",   label: "My Storage",    icon: Warehouse,       roles: ["storage_owner"] },
+  { href: "/dashboard/prices",    label: "Submit Prices", icon: BarChart3,       roles: ["agent"] },
 ];
 
 const roleColors: Record<UserRole, string> = {
@@ -51,7 +51,7 @@ interface SidebarProps {
 export function Sidebar({ onClose }: SidebarProps) {
   const { user, logout } = useApp();
   const pathname = usePathname();
-  const router = useRouter();
+  const router   = useRouter();
 
   function handleLogout() {
     logout();
@@ -62,15 +62,14 @@ export function Sidebar({ onClose }: SidebarProps) {
     !item.roles || (user && item.roles.includes(user.role))
   );
 
+  const RoleIcon = user ? roleIcons[user.role] : null;
+
   return (
     <aside className="flex flex-col h-full bg-soil w-64 flex-shrink-0">
       {/* Logo */}
       <div className="flex items-center justify-between px-6 h-16 border-b border-white/[0.06] flex-shrink-0">
         <Link href="/" className="flex items-center gap-2.5">
-         <div>
-            <Image src="/logo2.png" alt="AgroTrade" width={100} height={24} />
-         </div>
-          
+          <Image src="/logo2.png" alt="AgroTrade" width={100} height={24} />
         </Link>
         {onClose && (
           <button onClick={onClose} className="text-white/40 hover:text-white transition-colors lg:hidden">
@@ -80,11 +79,11 @@ export function Sidebar({ onClose }: SidebarProps) {
       </div>
 
       {/* User card */}
-      {user && (
+      {user && RoleIcon && (
         <div className="mx-4 mt-4 bg-white/[0.05] rounded-xl p-4 flex-shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-sage/20 flex items-center justify-center flex-shrink-0">
-              {(() => { const RoleIcon = roleIcons[user.role]; return  })()}
+              <RoleIcon size={18} className="text-sage" />
             </div>
             <div className="min-w-0">
               <div className="text-[13.5px] font-semibold text-white truncate">{user.name}</div>
