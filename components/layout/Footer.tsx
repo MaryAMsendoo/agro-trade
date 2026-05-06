@@ -29,12 +29,10 @@ export function Footer() {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 bg-sage rounded-xl flex items-center justify-center">
-                <Wheat size={18} className="text-white" />
+              <div className="max-w-24 h-9 flex items-center justify-center">
+                <img src="/logo2.png" alt="AgroTrade" />
               </div>
-              <span className="font-serif text-[19px] font-bold text-white tracking-tight">
-                Agro<span className="text-harvest">Trade</span>
-              </span>
+              
             </Link>
             <p className="text-[13.5px] text-white/40 leading-relaxed max-w-[220px]">
               Connecting Benue State's agricultural value chain — from soil to sale.
